@@ -1,96 +1,77 @@
 % !TEX TS-program = xelatex
 % !TEX encoding = UTF-8 Unicode
-% !Mode:: "TeX:UTF-8"
-
 \documentclass{resume}
-\usepackage{
-  zh_CN-Adobefonts_external
-} % Simplified Chinese Support using external fonts (./fonts/zh_CN-Adobe/)
-% \usepackage{NotoSansSC_external}
-% \usepackage{NotoSerifCJKsc_external}
-% \usepackage{zh_CN-Adobefonts_internal} % Simplified Chinese Support using system fonts
-\usepackage{linespacing_fix} % disable extra space before next section
-\usepackage{cite}
+\usepackage{zh_CN-Adobefonts_external}
 \usepackage{graphicx}
-\usepackage{tabu}
-\usepackage{multirow}
-\usepackage{progressbar}
+\usepackage{tabularx}
+\geometry{left=0.55in,right=0.55in,top=0.38in,bottom=0.38in}
+\hypersetup{pdftitle={周志宇 - 中文简历},pdfauthor={Zhiyu Zhou}}
+\titleformat{\section}{\fontsize{13.5}{16}\selectfont\bfseries}{}{0em}{}[\titlerule]
+\titlespacing*{\section}{0pt}{9pt}{5pt}
+\setlist[itemize]{leftmargin=1.1em,itemsep=2pt,topsep=2pt,parsep=0pt,partopsep=0pt}
+\setlength{\tabcolsep}{0pt}
+\setlength{\parskip}{0pt}
+\newcommand{\entry}[2]{\textbf{#1}\hfill #2\par}
+\newcommand{\detail}[1]{{\fontsize{10.3}{12.5}\selectfont #1\par}}
 \begin{document}
-\pagenumbering{gobble} % suppress displaying page number
-\begin{center}
-  \Large{ \begin{tabu}{ c l r } \multirow{4}{1in}{\includegraphics[width=0.78in]{author.jpg}} & \textbf{周志宇} \\ & \email{zhouzhiyuwhu@gmail.com} \\ & \phone{(+86) 187-620-29645} \\ & \github[github.com/zzywhu]{https://github.com/zzywhu}\end{tabu} }
-\end{center}
+\pagenumbering{gobble}
+\fontsize{11}{13}\selectfont
 
-\section{\faGraduationCap\  教育背景}
-\datedsubsection{\textbf{武汉大学}, 武汉, 湖北}{2024 -- 至今} \textit{在读博士研究生（直博）}\ 遥感科学与技术,
-预计 2029 年 6 月毕业 \datedsubsection{\textbf{武汉大学}, 武汉, 湖北}{2020 -- 2024}
-\textit{学士}\ 摄影测量与遥感
+\begin{tabularx}{\textwidth}{@{}Xr@{}}
+\begin{minipage}[c]{0.83\textwidth}
+{\fontsize{23}{27}\selectfont\textbf{周志宇}}\quad {\large Zhiyu Zhou}\par\vspace{5pt}
+武汉大学\enspace 遥感科学与技术\enspace 直博生\par\vspace{4pt}
+\email{zhouzhiyuwhu@whu.edu.cn}\quad\phone{(+86) 187-620-29645}\par\vspace{3pt}
+\github[github.com/zzywhu]{https://github.com/zzywhu}\quad
+\homepage[zzywhu.github.io]{https://zzywhu.github.io}
+\end{minipage}
+& \begin{minipage}[c]{0.095\textwidth}\includegraphics[width=\linewidth]{author.jpg}\end{minipage}
+\end{tabularx}
+\vspace{1pt}
 
-\section{\faUsers\ 实习/项目经历}
-% \datedsubsection{\textbf{中船重工716研究所}，连云港，江苏}{2024年6 -- 2024年9月}
-% \role{高新技术部SLAM算法工程师}{实习}
+\section{教育背景}
+\entry{武汉大学\quad 遥感科学与技术\quad 博士研究生（直博）}{2024 -- 至今}
+\detail{预计 2029 年 6 月毕业；研究方向：SLAM 与状态估计、多传感器标定、三维感知、具身机器人。}
+\vspace{2pt}
+\entry{武汉大学\quad 摄影测量与遥感\quad 学士}{2020 -- 2024}
 
-% 作为主要成员参与无人船高精度多传感器空间标定算法设计，完成包括激光雷达、毫米波雷达、可见光相机与红外相机等传感器的子像素级标定项目开发。
+\section{实习与项目经历}
+\entry{智元机器人（AGIBOT）\quad 全域算法部\quad 上海}{2025.05 -- 2025.11}
+\detail{研究实习：机器人定位与多传感器标定；参与轮式底盘多传感器 SLAM 系统维护，开发反光条辅助的高精度回充定位算法。}
+\vspace{3pt}
+\entry{中国长江三峡集团\quad 白鹤滩水电站\quad 合作项目}{2024.11 -- 2025.04}
+\detail{面向长距离、弯曲隧道等退化环境，开发基于激光雷达反射率与惯性单元紧耦合的鲁棒定位建图算法。}
+\vspace{3pt}
+\entry{中观自动化\quad RigelSLAM 手持扫描仪\quad 合作项目}{2024.09 -- 2025.02}
+\detail{负责主动旋转激光雷达的电机--雷达空间标定、在线优化与点云地图精细化算法开发。}
+\vspace{3pt}
+\entry{中船重工 716 研究所\quad 连云港}{2024.06 -- 2024.09}
+\detail{研究实习：参与无人船激光雷达、毫米波雷达、可见光与红外相机等多传感器空间标定算法开发。}
 
-% \begin{itemize}
-%   \item 设计了激光雷达-相机的通用外参立体标志块及Linux/Win平台下全自动数据采集与标定算法。
-%   \item 实现标定数据ros数据包的自动解码与标定文件的自动排列。
-%   \item 基于c++/ros/pcl/ceres/opencv开发了基于立体标定块的多模态特征提取与关联算法，实现子像素级外参标定(精度小于一个像素),算法现长期运行于连岛无人船实验基地。
-% \end{itemize}
-
-\datedsubsection{\textbf{智元机器人}，上海数采中心}{2025 年6月 -- 9月}
-\role{SLAM算法工程师}{实习}
-参与轮式机器人底盘多传感器 SLAM 系统维护，并负责基于反光条的高精度回充定位算法开发。
-
-\datedsubsection{\textbf{中国长江三峡集团}，白鹤滩，四川}{2024年11月 -- 2025年4月}
-\role{多传感器融合定位建图算法设计}{合作项目}
-面向水电站长距离、弯曲隧道等退化环境，开发基于激光雷达反射率与惯性单元紧耦合的鲁棒定位建图算法。
-
-\datedsubsection{\textbf{中观自动化}，武汉，湖北}{2024年9月 -- 2025年2月}
-\role{机械式主动旋转激光雷达手持扫描仪（RigelSLAM）开发}{合作项目}
-负责电机-激光雷达空间标定、在线优化及点云地图精细化算法开发。
-
-% Reference Test
-%\datedsubsection{\textbf{Paper Title\cite{zaharia2012resilient}}}{May. 2015}
-%An xxx optimized for xxx\cite{verma2015large}
-%\begin{itemize}
-%  \item main contribution
-%\end{itemize}
-
-\section{\faInfo\ 论文\&专利}
-% increase linespacing [parsep=0.5ex]
-\begin{itemize}[parsep=0.5ex]
-  \item \textbf{Z. Zhou}, Z. Gao, and J. Xu, ``Tracking by Detection: Robust Indoor RGB-D Odometry Leveraging Key Local Manhattan World,'' IEEE Robotics and Automation Letters, 2024.
-
-  \item \textbf{Z. Zhou}, Z. Gao, Y. Li, and H. Zhen, ``EasyColor: Reflectivity Assisted Dense Point Cloud RGB Colorizing Without Accurate Time Synchronization and Extrinsic Calibration,'' IEEE Robotics and Automation Letters, 2026.
-
-  \item \textbf{Z. Zhou} and Z. Gao, ``EasyCalib: A Novel Target for High-Accuracy Fully-Automatic Extrinsic Calibration of Camera and LiDAR,'' IEEE Transactions on Instrumentation and Measurement, 2026.
-
-  \item \textbf{Z. Zhou}, B. Guan, W. Yang, Z. Gao, and H. Fang, ``Hi-Nav: Hierarchical Framework for Continuous Vision-Language Navigation via Map Guidance and Waypoint Reasoning,'' European Conference on Computer Vision, 2026.
-
-  \item \textbf{Z. Zhou} and Z. Gao, ``R3LIO: Robust Reflectivity-Assisted Rotating LiDAR-Inertial Odometry for Degenerate and Unstructured Environments,'' ISPRS Journal of Photogrammetry and Remote Sensing, 2026.
-
-  \item 高智，\textbf{周志宇}等，室外大场景激光雷达点云地图的生成方法及装置，国家发明专利（学生一作，已授权）
-
-  \item 高智，\textbf{周志宇}等，基于激光雷达与电机的扩展关系模型的点云地图生成方法，国家发明专利（学生一作，已授权）
-
-  \item 高智，\textbf{周志宇}等，一种针对弱结构长隧道环境的激光惯性里程计算法，国家发明专利（学生一作，已授权）
+\section{第一作者论文}
+{\fontsize{10.3}{12.5}\selectfont
+\begin{itemize}
+\item \textbf{Z. Zhou}, Z. Gao, J. Wang. ``EasyColor++: General and Robust Camera Pose Optimization for High-Fidelity Point Cloud Colorizing.'' \textbf{ISPRS J. Photogrammetry and Remote Sensing}, 2026. \textbf{在审。}
+\item \textbf{Z. Zhou}, B. Guan, W. Yang, Z. Gao, H. Fang. ``Hi-Nav: Hierarchical Framework for Continuous Vision-Language Navigation via Map Guidance and Waypoint Reasoning.'' \textbf{ECCV}, 2026.
+\item \textbf{Z. Zhou}, Z. Gao. ``R3LIO: Robust Reflectivity-Assisted Rotating LiDAR-Inertial Odometry for Degenerate and Unstructured Environments.'' \textbf{ISPRS J. Photogrammetry and Remote Sensing}, 2026.
+\item \textbf{Z. Zhou}, Z. Gao. ``EasyCalib: A Novel Target for High-Accuracy Fully-Automatic Extrinsic Calibration of Camera and LiDAR.'' \textbf{IEEE Trans. Instrumentation and Measurement (TIM)}, 2026.
+\item \textbf{Z. Zhou}, Z. Gao, Y. Li, H. Zhen. ``EasyColor: Reflectivity Assisted Dense Point Cloud RGB Colorizing Without Accurate Time Synchronization and Extrinsic Calibration.'' \textbf{IEEE Robotics and Automation Letters (RA-L)}, 2026.
+\item \textbf{Z. Zhou}, Z. Gao, J. Xu. ``Tracking by Detection: Robust Indoor RGB-D Odometry Leveraging Key Local Manhattan World.'' \textbf{IEEE Robotics and Automation Letters (RA-L)}, 2024.
 \end{itemize}
+}
 
-\section{\faHeartO\ 获奖情况}
-\datedline{\textit{全国特等奖（3/10）}, 第十八届“挑战杯”全国大学生课外学术科研作品竞赛}{2023 年12 月}
-\datedline{ \textit{个人奖项}，武汉大学优秀本科毕业生}{2024 年6 月} \datedline{ \textit{个人奖项}，武汉大学优秀本科毕业论文}{2024 年6 月}
-\datedline{ \textit{个人奖学金}，武汉大学知卓奖学金}{2024 年9 月} \datedline{ \textit{个人奖学金}，武汉大学研究生出国（境）交流资助项目奖学金}{2024 年10 月}
-
-\section{\faCogs\ 专业技能}
-\begin{itemize}[parsep=0.5ex]
-  \item 编程语言：C++、Python、Matlab
-
-  \item 平台：Linux、ROS
+\section{已授权发明专利}
+{\fontsize{10.3}{12.5}\selectfont
+\begin{itemize}
+\item 高智，\textbf{周志宇}：针对弱结构长隧道环境的激光惯性里程计算方法及系统。\mbox{\textbf{CN 120411158 B}}，2025。
+\item 高智，\textbf{周志宇}：室外大场景激光雷达点云地图的生成方法及装置。\mbox{\textbf{CN 119810360 B}}，2025。
+\item J. Xu，\textbf{Z. Zhou}等：基于机载建筑物 LiDAR 点云的立面线自动提取方法及设备。\mbox{\textbf{CN 114742843 B}}，2024。
 \end{itemize}
+}
 
-%% Reference
-%\newpage
-%\bibliographystyle{IEEETran}
-%\bibliography{mycite}
+\section{荣誉与专业技能}
+\detail{\textbf{竞赛：}第 16 届国际微型飞行器大赛（IMAV）一等奖（2025）；第 18 届“挑战杯”全国特等奖（3/10，2023）。}
+\detail{\textbf{荣誉（2024）：}武汉大学优秀本科毕业生、优秀本科毕业论文。}
+\detail{\textbf{奖学金（2024）：}武汉大学知卓奖学金、研究生出国（境）交流资助项目奖学金。}
+\detail{\textbf{技能：}C++、Python、MATLAB；Linux、ROS。}
 \end{document}
