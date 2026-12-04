@@ -1,25 +1,65 @@
-# Zhiyu Zhou’s academic homepage
+# Zhiyu Zhou 的学术主页
 
-Content migrated directly into [w-r-s/academic-homepage-template](https://w-r-s.github.io/academic-homepage-template/), [source repository](https://github.com/w-r-s/academic-homepage-template), upstream commit `3e688b9cdb8928aa90ce2469b932cd4661723f97`.
+基于 Jekyll 和 [w-r-s/academic-homepage-template](https://github.com/w-r-s/academic-homepage-template)（上游版本 `3e688b9cdb8928aa90ce2469b932cd4661723f97`），部署到 GitHub Pages。
 
-The root `stylesheet.css` is an unchanged copy of the upstream stylesheet. The page uses the upstream profile table, headings, news dates, contact icons, publication card markup, direction filter buttons, author expansion and experience rows. The previous custom stylesheet, separate card stylesheet, layout overrides and sidebar navigation have been removed. Citation statistics, the biography-copy character, the landscape footer and yellow paper highlights remain removed as requested.
+## 内容维护
 
-Jekyll supplies personal content: 14 publications with original links/media, four research directions, nine news entries, three experience entries, three patents, two presentations and six honors. Direction buttons filter the same paper table; first-author papers come first, with newest papers first within each authorship group. There are no fictional author or link replacements from the sample template. Research and Patents align with Publications; paper media fill a 34% column with a smaller gap to the text, as requested.
+| 内容 | 文件位置 |
+| --- | --- |
+| 简介、联系方式、经历、教育与荣誉 | `_data/profile.yml` |
+| 研究方向及论文筛选按钮 | `_data/research.yml` |
+| News 显示开关及条数 | `_data/display.yml` |
+| 新闻 | `_news/*.md`，按日期倒序显示 |
+| 论文 | `_publications/年份/*.md` |
+| 专利与报告 | `_includes/patents.html`、`_includes/talks.html` |
+| 首页结构与公共布局 | `index.html`、`_layouts/default.html`、`_includes/` |
+| 桌面样式与手机适配 | `assets/css/main.css`、`assets/css/mobile.css` |
+| 筛选、作者展开、返回顶部 | `assets/js/template.js` |
+| 简历源文件、证件照与字体 | `cv_zhiyu_zhou/` |
+| 首页下载的简历 | `files/resume-zh_CN.pdf` |
+| 论文演示、首页照片、经历 logo、专利证书、报告照片 | `images/`、`experience/`、`patent/`、`talks/` |
 
-- `_data/profile.yml`: biography, contact information, experience, education and honors.
-- `_data/research.yml`: publication filters and research descriptions.
-- `_publications/` and `_news/`: publication and news content.
-- `_includes/` and `_layouts/default.html`: personal content rendered in upstream markup.
-- `assets/js/template.js`: upstream filtering, author expansion and back-to-top interactions.
-- `assets/css/mobile.css`: phone-only layout below 640px; desktop retains the original template design.
-- `experience/`, `images/`, `files/`, `patent/`, `talks/`, `cv_zhiyu_zhou/`: preserved personal assets and documents.
+新增 News 示例：
 
-## Local preview
+```yaml
+---
+title: "Paper accepted to the conference."
+date: 2026-12-01 00:00:00 +0800
+icon: "🎉"
+---
+```
+
+论文的 `research_area` 使用 `slam`、`calibration`、`perception` 或 `embodied`。论文按第一作者优先、日期倒序展示；`authors` 中本人姓名写作 `Zhiyu Zhou`，页面自动加粗。
+
+## 本地预览与构建
+
+安装 Ruby 和 Bundler，在仓库根目录运行：
 
 ```sh
+BUNDLE_PATH=vendor/bundle bundle install
 BUNDLE_PATH=vendor/bundle bundle exec jekyll serve
 ```
 
-Open http://localhost:4000. Build with `BUNDLE_PATH=vendor/bundle bundle exec jekyll build`.
+预览地址：<http://localhost:4000>。仅构建时运行：
 
-The pre-existing LICENSE is retained for the earlier template-derived history. The new template is credited above.
+```sh
+BUNDLE_PATH=vendor/bundle bundle exec jekyll build
+```
+
+`vendor/` 是本地安装的依赖，不属于主页资源，不提交或发布。`Gemfile.lock` 保留在版本控制中以固定依赖版本。
+
+## 更新简历
+
+修改 `cv_zhiyu_zhou/resume-zh_CN.tex`，然后运行：
+
+```sh
+make -C cv_zhiyu_zhou
+```
+
+需要 XeLaTeX；输出自动更新 `files/resume-zh_CN.pdf`。详见简历目录内的说明。
+
+## 页面入口
+
+首页直接展示全部栏目；`publications.html`、`patents.html`、`talks.html` 保留为独立访问入口。清理时保留这些 URL、所有个人论文演示、照片、证书及必要字体。
+
+主页保留原有 `LICENSE`；简历模板及许可证单独保留在 `cv_zhiyu_zhou/`。

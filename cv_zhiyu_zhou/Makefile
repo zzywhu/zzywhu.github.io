@@ -1,25 +1,18 @@
-SRC = $(wildcard *.tex)
+XELATEX ?= xelatex
+BUILD_DIR := build
+SOURCE := resume-zh_CN.tex
+PDF := $(BUILD_DIR)/resume-zh_CN.pdf
+PUBLISHED_PDF := ../files/resume-zh_CN.pdf
 
-PDFS = $(SRC:.tex=.pdf)
+.PHONY: all pdf zh_CN clean
 
-all:	clean pdf
+all: pdf
 
-en:	clean xelatex resume.tex
-
-zh_CN:	clean xelatex resume-zh_CN.tex
-
-pdf:	clean $(PDFS)
-
-%.pdf:  %.tex
-	xelatex $<
-
-ifeq ($(OS),Windows_NT)
-  # on Windows
-  RM = cmd //C del
-else
-  # on Unix/Linux
-  RM = rm -f
-endif
+pdf zh_CN:
+	mkdir -p $(BUILD_DIR)
+	$(XELATEX) -interaction=nonstopmode -halt-on-error -output-directory=$(BUILD_DIR) $(SOURCE)
+	$(XELATEX) -interaction=nonstopmode -halt-on-error -output-directory=$(BUILD_DIR) $(SOURCE)
+	cp $(PDF) $(PUBLISHED_PDF)
 
 clean:
-	$(RM) *.log *.aux *.bbl *.blg *.synctex.gz *.out *.toc *.lof *.idx *.ilg *.ind *.pdf
+	rm -rf $(BUILD_DIR)

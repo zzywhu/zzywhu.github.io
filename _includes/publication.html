@@ -13,7 +13,7 @@
     <br>
     {% for link in paper.links %}{% unless forloop.first %} / {% endunless %}{% if link[1].url %}<a href="{{ link[1].url }}">{{ link[0] }}</a>{% else %}<a href="{{ link[1] }}">{{ link[0] }}</a>{% endif %}{% endfor %}
     <br>
-    {{ paper.pub_pre }}<em><strong>{{ paper.pub }} {{ paper.pub_date }}</strong></em>{{ paper.pub_post }} {{ paper.pub_last }}
+    <em><strong>{{ paper.pub }} {{ paper.pub_date }}</strong></em>
     {% if paper.abstract %}<p>{{ paper.abstract }}</p>{% endif %}
   </td>
 </tr>

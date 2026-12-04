@@ -1,23 +1,23 @@
-# Ignore the contents of the _site directory and other cache directories
+# Jekyll output and caches
 _site/
 .sass-cache/
+.jekyll-cache/
+.jekyll-metadata
 
-# Ignore the directory for local files during development
-local/
-
-# Ignore the Gemfile that is generated
-Gemfile.lock
-
-# Ignore files created by npm
-node_modules
-package-lock.json
-
-# Ignore the vendor file at root level and bundle for alternative installation
+# Local dependencies and development files
 /vendor/
 .bundle/
-
-# Ignore folders related to IDEs
+node_modules/
+package-lock.json
+local/
 .vscode/
 
-# Ignore files created by MacOS
+# CV build output
+/cv_zhiyu_zhou/build/
+/cv_zhiyu_zhou/*.aux
+/cv_zhiyu_zhou/*.log
+/cv_zhiyu_zhou/*.out
+/cv_zhiyu_zhou/*.synctex.gz
+
+# macOS metadata
 .DS_Store

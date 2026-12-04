@@ -11,7 +11,5 @@ exclude:
   - README.md
   - Gemfile
   - Gemfile.lock
-  - Dockerfile
-  - docker-compose.yaml
   - vendor
   - cv_zhiyu_zhou
